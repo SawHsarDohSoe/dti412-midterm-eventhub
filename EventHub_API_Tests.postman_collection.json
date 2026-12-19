@@ -1,0 +1,220 @@
+{
+  "info": {
+    "name": "EventHub_API_Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Category",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Web Development\",\n  \"slug\": \"web-dev\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/categories/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "categories", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Django 5 Architecture Summit\",\n  \"description\": \"Deep dive into DRF and ORM optimization\",\n  \"category\": 1,\n  \"price\": \"35.00\",\n  \"max_capacity\": 100,\n  \"registered_attendees\": 40,\n  \"event_date\": \"2026-12-25T09:00:00Z\",\n  \"is_active\": true\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List All Active Events",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Retrieve Single Event",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/1/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "1", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Event",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Django 5 Architecture Summit (Updated)\",\n  \"description\": \"Updated description\",\n  \"category\": 1,\n  \"price\": \"45.00\",\n  \"max_capacity\": 120,\n  \"registered_attendees\": 50,\n  \"event_date\": \"2026-12-25T09:00:00Z\",\n  \"is_active\": true\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/1/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "1", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validation Error Check",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Invalid Event\",\n  \"category\": 1,\n  \"price\": \"-10.00\",\n  \"max_capacity\": 50,\n  \"registered_attendees\": 0,\n  \"event_date\": \"2026-12-25T09:00:00Z\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Not Found Check",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/999/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "999", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Event",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "hsar@gmail.com", "type": "string" },
+            { "key": "password", "value": "123456", "type": "string" }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/1/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "1", ""]
+        }
+      },
+      "response": []
+    }
+  ]
+}
